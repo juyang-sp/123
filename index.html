@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企業級多專案進度追蹤表</title>
+    <style>
+        :root {
+            --p1-color: #3498db; --p1-bg: #ebf5fb;
+            --p2-color: #27ae60; --p2-bg: #e9f7ef;
+            --p3-color: #f39c12; --p3-bg: #fef5e7;
+            --p4-color: #8e44ad; --p4-bg: #f4ecf7;
+            --p5-color: #e74c3c; --p5-bg: #fdedec;
+            --border-color: #e0e0e0;
+        }
+
+        body { font-family: "Microsoft JhengHei", sans-serif; background: #f8f9fa; padding: 20px; }
+        
+        .gantt-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+        }
+
+        table { border-collapse: collapse; width: 100%; min-width: 1000px; }
+
+        /* 表頭樣式 */
+        th { background: #f4f4f4; border: 1px solid var(--border-color); padding: 10px; font-size: 14px; }
+        .sticky-col { position: sticky; left: 0; background: #f4f4f4; z-index: 2; min-width: 150px; }
+
+        /* 專案與細項樣式 */
+        .project-row { background: #fdfdfd; font-weight: bold; }
+        .task-row td { height: 35px; border: 1px solid var(--border-color); padding: 5px 10px; }
+        .task-name { padding-left: 30px !important; color: #555; font-size: 0.9em; }
+
+        /* 進度條基礎樣式 */
+        .progress-bar {
+            height: 18px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* 顏色標籤 */
+        .p1 { background-color: var(--p1-color); }
+        .p2 { background-color: var(--p2-color); }
+        .p3 { background-color: var(--p3-color); }
+        .p4 { background-color: var(--p4-color); }
+        .p5 { background-color: var(--p5-color); }
+
+        .weekend { background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+
+    <h2>專案進度綜合監控面板</h2>
+
+    <div class="gantt-container">
+        <table>
+            <thead>
+                <tr>
+                    <th rowspan="2" class="sticky-col">專案與任務名稱</th>
+                    <th colspan="7">2026年 4月 第15週 (範例)</th>
+                </tr>
+                <tr>
+                    <th>04/06 (一)</th>
+                    <th>04/07 (二)</th>
+                    <th>04/08 (三)</th>
+                    <th>04/09 (四)</th>
+                    <th>04/10 (五)</th>
+                    <th class="weekend">04/11 (六)</th>
+                    <th class="weekend">04/12 (日)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="project-row" style="color: var(--p1-color);">
+                    <td class="sticky-col">● 數位轉型專案 (P1)</td>
+                    <td colspan="7"></td>
+                </tr>
+                <tr class="task-row">
+                    <td class="sticky-col task-name">需求訪談</td>
+                    <td colspan="2"><div class="progress-bar p1">100%</div></td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                </tr>
+                <tr class="task-row">
+                    <td class="sticky-col task-name">系統架構設計</td>
+                    <td></td><td colspan="3"><div class="progress-bar p1" style="width: 80%;">進行中</div></td>
+                    <td></td><td></td><td></td>
+                </tr>
+                <tr class="task-row"><td class="sticky-col task-name">資料庫建置</td><td colspan="7"></td></tr>
+                <tr class="task-row"><td class="sticky-col task-name">API 接口開發</td><td colspan="7"></td></tr>
+                <tr class="task-row"><td class="sticky-col task-name">首波內部測試</td><td colspan="7"></td></tr>
+
+                <tr class="project-row" style="color: var(--p2-color);">
+                    <td class="sticky-col">● 市場推廣計畫 (P2)</td>
+                    <td colspan="7"></td>
+                </tr>
+                <tr class="task-row">
+                    <td class="sticky-col task-name">社群媒體分析</td>
+                    <td colspan="3"><div class="progress-bar p2">100%</div></td>
+                    <td></td><td></td><td></td><td></td>
+                </tr>
+                <tr class="task-row">
+                    <td class="sticky-col task-name">廣告創意提案</td>
+                    <td></td><td></td><td colspan="3"><div class="progress-bar p2" style="width: 50%;">50%</div></td>
+                    <td></td><td></td>
+                </tr>
+                <tr class="task-row"><td class="sticky-col task-name">KOL 洽談</td><td colspan="7"></td></tr>
+                <tr class="task-row"><td class="sticky-col task-name">線下活動規劃</td><td colspan="7"></td></tr>
+                <tr class="task-row"><td class="sticky-col task-name">預算清算</td><td colspan="7"></td></tr>
+
+                <tr class="project-row" style="color: var(--p3-color);">
+                    <td class="sticky-col">● 產品研發更新 (P3)</td>
+                    <td colspan="7"></td>
+                </tr>
+                <tr class="task-row">
+                    <td class="sticky-col task-name">原型設計調整</td>
+                    <td></td><td></td><td></td><td colspan="2"><div class="progress-bar p3">進行中</div></td>
+                    <td></td><td></td>
+                </tr>
+                <tr class="task-row"><td class="sticky-col task-name">材料供應鏈確認</td><td colspan="7"></td></tr>
+                <tr class="task-row"><td class="sticky-col task-name">硬體模組測試</td><td colspan="7"></td></tr>
+                <tr class="task-row"><td class="sticky-col task-name">軟體韌體燒錄</td><td colspan="7"></td></tr>
+                <tr class="task-row"><td class="sticky-col task-name">最終品管抽驗</td><td colspan="7"></td></tr>
+
+                <tr class="project-row" style="color: var(--p4-color);">
+                    <td class="sticky-col">● 客戶服務優化 (P4)</td>
+                    <td colspan="7"></td>
+                </tr>
+                <tr class="task-row">
+                    <td class="sticky-col task-name">滿意度問卷調查</td>
+                    <td colspan="2"><div class="progress-bar p4">100%</div></td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                </tr>
+                <tr class="task-row"><td class="sticky-col task-name">客服人員教育訓練</td><td colspan="7"></td></tr>
+                <tr class="task-row"><td class="sticky-col task-name">QA庫更新</td><td colspan="7"></td></tr>
+                <tr class="task-row"><td class="sticky-col task-name">客訴追蹤系統優化</td><td colspan="7"></td></tr>
+                <tr class="task-row"><td class="sticky-col task-name">月度服務報告</td><td colspan="7"></td></tr>
+
+                <tr class="project-row" style="color: var(--p5-color);">
+                    <td class="sticky-col">● 內部營運自動化 (P5)</td>
+                    <td colspan="7"></td>
+                </tr>
+                <tr class="task-row">
+                    <td class="sticky-col task-name">財務流程審核</td>
+                    <td></td><td colspan="4"><div class="progress-bar p5">審核中</div></td>
+                    <td></td><td></td>
+                </tr>
+                <tr class="task-row"><td class="sticky-col task-name">差旅申請系統</td><td colspan="7"></td></tr>
+                <tr class="task-row"><td class="sticky-col task-name">電子簽核部署</td><td colspan="7"></td></tr>
+                <tr class="task-row"><td class="sticky-col task-name">權限層級設定</td><td colspan="7"></td></tr>
+                <tr class="task-row"><td class="sticky-col task-name">員工使用說明會</td><td colspan="7"></td></tr>
+
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
